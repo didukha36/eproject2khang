@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.employeemanagementapp.HelloController">
+
+    <!-- Sidebar -->
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50;">
+            <Label text="Navigation" style="-fx-text-fill: white; -fx-font-size: 16px;"/>
+            <Button fx:id="ProjectButton" text="Project" styleClass="action-button"/>
+            <Button fx:id="DepartmentsButton" text="Department" styleClass="action-button"/>
+            <Button fx:id="AttendanceButton" text="Attendance" onAction="#onAttendanceButtonClick" styleClass="action-button"/>
+        </VBox>
+    </left>
+
+    <!-- Main Content -->
+    <center>
+        <StackPane fx:id="contentArea">
+            <VBox
+                  alignment="TOP_CENTER"
+                  spacing="15"
+                  prefWidth="600"
+                  styleClass="form-container">
+
+                <padding>
+                    <Insets top="30" right="40" bottom="30" left="40"/>
+                </padding>
+
+                <Label text="Employee Registration" styleClass="form-title"/>
+
+                <GridPane hgap="15" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" minWidth="100"/>
+                        <ColumnConstraints minWidth="300"/>
+                    </columnConstraints>
+
+                    <Label text="Employee ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="employeeid" promptText="Enter ID" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="First Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="first_name" promptText="Enter first name" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Last Name:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="last_name" promptText="Enter last name" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Email:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="email" promptText="Enter email" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Phone:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="phone" promptText="Enter phone number" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Position:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <TextField fx:id="position" promptText="Enter position" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <Label text="Salary:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <TextField fx:id="salary" promptText="Enter salary" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                    <Label text="Hire Date:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="hire_date" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                    <Label text="Department ID:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                    <TextField fx:id="department_id" promptText="Enter department ID" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+                    <Label text="Manager ID:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                    <TextField fx:id="manager_id" promptText="Enter manager ID" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <HBox spacing="10" alignment="CENTER" styleClass="button-bar">
+                    <Button text="Update" onAction="#onUpdateButtonClick" styleClass="action-button"/>
+                    <Button text="Add" onAction="#onHelloButtonClick" styleClass="action-button"/>
+                    <Button text="List" onAction="#onListAllButtonClick" styleClass="action-button"/>
+                    <Button text="Delete" onAction="#onDeleteButtonClick" styleClass="action-button"/>
+                </HBox>
+            </VBox>
+
+        </StackPane>
+    </center>
+</BorderPane>
